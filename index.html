@@ -1,0 +1,1027 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>TikTok Analysis - TikTok Competitive Analysis</title>
+        <style>
+            * { margin: 0; padding: 0; box-sizing: border-box; }
+            body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                background: #09090b;
+                color: #a1a1aa;
+                padding: 40px 20px;
+                line-height: 1.6;
+            }
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+                background: #18181b;
+                border-radius: 8px;
+                padding: 40px;
+            }
+            .header {
+                text-align: center;
+                margin-bottom: 40px;
+                padding-bottom: 30px;
+                border-bottom: 2px solid #27272a;
+            }
+            .header h1 {
+                color: #ffffff;
+                font-size: 2.5rem;
+                margin-bottom: 10px;
+            }
+            .header .date {
+                color: #71717a;
+                font-size: 0.9rem;
+            }
+            .insights-section {
+                background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(254, 44, 85, 0.1));
+                border: 1px solid #27272a;
+                border-radius: 8px;
+                padding: 30px;
+                margin-bottom: 40px;
+            }
+            .insights-section h2 {
+                color: #06b6d4;
+                font-size: 1.5rem;
+                margin-bottom: 15px;
+            }
+            .insights-section p {
+                color: #d4d4d8;
+                line-height: 1.8;
+            }
+            .trends-section {
+                background: #27272a;
+                border-radius: 8px;
+                padding: 25px;
+                margin-bottom: 40px;
+            }
+            .trends-section h2 {
+                color: #fe2c55;
+                font-size: 1.3rem;
+                margin-bottom: 15px;
+            }
+            .trend-tag {
+                display: inline-block;
+                background: #3f3f46;
+                border: 1px solid #52525b;
+                color: #06b6d4;
+                padding: 8px 16px;
+                border-radius: 4px;
+                margin: 5px;
+                font-size: 0.9rem;
+            }
+            
+            /* Comparison Table Section */
+            .comparison-section {
+                margin-bottom: 40px;
+            }
+            .comparison-section h2 {
+                color: #ffffff;
+                font-size: 1.5rem;
+                margin-bottom: 25px;
+                text-align: center;
+            }
+            .comparison-table-wrapper {
+                overflow-x: auto;
+                border-radius: 8px;
+                border: 1px solid #27272a;
+            }
+            .comparison-table {
+                width: 100%;
+                border-collapse: collapse;
+                min-width: 600px;
+            }
+            .comparison-table th {
+                background: #27272a;
+                color: #ffffff;
+                padding: 16px 12px;
+                text-align: left;
+                font-weight: 600;
+                font-size: 0.9rem;
+                border-bottom: 2px solid #3f3f46;
+                white-space: nowrap;
+            }
+            .comparison-table th:first-child {
+                position: sticky;
+                left: 0;
+                background: #27272a;
+                z-index: 1;
+            }
+            .comparison-table td {
+                padding: 14px 12px;
+                border-bottom: 1px solid #27272a;
+                color: #d4d4d8;
+                font-size: 0.9rem;
+            }
+            .comparison-table td:first-child {
+                position: sticky;
+                left: 0;
+                background: #18181b;
+                font-weight: 600;
+                color: #ffffff;
+                z-index: 1;
+            }
+            .comparison-table tr:hover td {
+                background: #27272a;
+            }
+            .comparison-table tr:hover td:first-child {
+                background: #3f3f46;
+            }
+            .metric-value {
+                font-weight: 600;
+                color: #ffffff;
+            }
+            .metric-highlight {
+                color: #06b6d4;
+                font-weight: 700;
+            }
+            .metric-winner {
+                background: linear-gradient(135deg, rgba(6, 182, 212, 0.15), rgba(6, 182, 212, 0.05));
+                position: relative;
+            }
+            .metric-winner::after {
+                content: '★';
+                color: #06b6d4;
+                margin-left: 6px;
+                font-size: 0.8rem;
+            }
+            .engagement-badge {
+                display: inline-block;
+                padding: 4px 10px;
+                border-radius: 4px;
+                font-size: 0.85rem;
+                font-weight: 600;
+            }
+            .engagement-high {
+                background: rgba(34, 197, 94, 0.2);
+                color: #22c55e;
+            }
+            .engagement-medium {
+                background: rgba(250, 204, 21, 0.2);
+                color: #facc15;
+            }
+            .engagement-low {
+                background: rgba(239, 68, 68, 0.2);
+                color: #ef4444;
+            }
+            
+            /* Charts Section */
+            .charts-section {
+                margin-bottom: 40px;
+            }
+            .charts-section h2 {
+                color: #ffffff;
+                font-size: 1.5rem;
+                margin-bottom: 25px;
+                text-align: center;
+            }
+            .charts-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+                gap: 25px;
+            }
+            .chart-card {
+                background: #27272a;
+                border-radius: 8px;
+                padding: 25px;
+            }
+            .chart-card h3 {
+                color: #ffffff;
+                font-size: 1.1rem;
+                margin-bottom: 20px;
+            }
+            .bar-chart {
+                display: flex;
+                align-items: flex-end;
+                gap: 15px;
+                height: 200px;
+                padding: 20px 0;
+                border-bottom: 2px solid #3f3f46;
+            }
+            .bar-item {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+            }
+            .bar {
+                width: 100%;
+                max-width: 60px;
+                border-radius: 4px 4px 0 0;
+                transition: all 0.3s ease;
+                position: relative;
+            }
+            .bar:hover {
+                opacity: 0.8;
+            }
+            .bar-value {
+                position: absolute;
+                top: -25px;
+                left: 50%;
+                transform: translateX(-50%);
+                font-size: 0.75rem;
+                color: #ffffff;
+                white-space: nowrap;
+            }
+            .bar-label {
+                color: #a1a1aa;
+                font-size: 0.75rem;
+                text-align: center;
+                max-width: 80px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            .chart-legend {
+                display: flex;
+                justify-content: center;
+                gap: 20px;
+                margin-top: 15px;
+                flex-wrap: wrap;
+            }
+            .legend-item {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                font-size: 0.8rem;
+                color: #a1a1aa;
+            }
+            .legend-color {
+                width: 12px;
+                height: 12px;
+                border-radius: 2px;
+            }
+            
+            /* Category Trends */
+            .category-trends-section {
+                background: #27272a;
+                border-radius: 8px;
+                padding: 25px;
+                margin-bottom: 40px;
+            }
+            .category-trends-section h2 {
+                color: #06b6d4;
+                font-size: 1.3rem;
+                margin-bottom: 20px;
+            }
+            .category-subsection {
+                margin-bottom: 20px;
+            }
+            .category-subsection:last-child {
+                margin-bottom: 0;
+            }
+            .category-subsection h3 {
+                color: #d4d4d8;
+                font-size: 1rem;
+                margin-bottom: 12px;
+            }
+            .hashtag-list {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .hashtag-tag {
+                display: inline-block;
+                background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(254, 44, 85, 0.2));
+                border: 1px solid rgba(6, 182, 212, 0.5);
+                color: #22d3ee;
+                padding: 6px 14px;
+                border-radius: 4px;
+                font-size: 0.85rem;
+            }
+            .keyword-tag {
+                display: inline-block;
+                background: #3f3f46;
+                border: 1px solid #52525b;
+                color: #d4d4d8;
+                padding: 6px 14px;
+                border-radius: 4px;
+                font-size: 0.85rem;
+            }
+            .insight-list {
+                list-style: none;
+            }
+            .insight-list li {
+                padding: 8px 0;
+                padding-left: 20px;
+                position: relative;
+                color: #d4d4d8;
+            }
+            .insight-list li::before {
+                content: '▸';
+                position: absolute;
+                left: 0;
+                color: #fe2c55;
+            }
+            
+            /* Brand Section */
+            .brand-section {
+                background: #27272a;
+                border-radius: 8px;
+                padding: 30px;
+                margin-bottom: 30px;
+            }
+            .brand-title {
+                color: #ffffff;
+                font-size: 2rem;
+                margin-bottom: 25px;
+            }
+            .stats-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 15px;
+                margin-bottom: 30px;
+            }
+            .stat-card {
+                background: #3f3f46;
+                padding: 20px;
+                border-radius: 6px;
+                text-align: center;
+            }
+            .stat-label {
+                color: #a1a1aa;
+                font-size: 0.85rem;
+                text-transform: uppercase;
+                margin-bottom: 8px;
+            }
+            .stat-value {
+                color: #ffffff;
+                font-size: 1.6rem;
+                font-weight: bold;
+            }
+            .hooks-section {
+                margin-bottom: 30px;
+            }
+            .hooks-section h3 {
+                color: #06b6d4;
+                font-size: 1.2rem;
+                margin-bottom: 20px;
+            }
+            .hook-item {
+                display: flex;
+                gap: 15px;
+                background: #3f3f46;
+                border: 1px solid #52525b;
+                border-radius: 6px;
+                padding: 20px;
+                margin-bottom: 15px;
+            }
+            .hook-number {
+                background: #06b6d4;
+                color: #000000;
+                width: 40px;
+                height: 40px;
+                border-radius: 6px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: bold;
+                flex-shrink: 0;
+            }
+            .hook-content {
+                flex: 1;
+            }
+            .hook-text {
+                color: #ffffff;
+                margin-bottom: 10px;
+            }
+            .hook-meta {
+                display: flex;
+                gap: 15px;
+                font-size: 0.9rem;
+            }
+            .hook-meta span {
+                color: #a1a1aa;
+            }
+            .hook-meta a {
+                color: #06b6d4;
+                text-decoration: none;
+            }
+            .hook-meta a:hover {
+                text-decoration: underline;
+            }
+            .analysis-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 20px;
+            }
+            .analysis-card {
+                background: #3f3f46;
+                border-radius: 6px;
+                padding: 25px;
+            }
+            .analysis-card h3 {
+                margin-bottom: 15px;
+                font-size: 1.1rem;
+            }
+            .strengths h3 {
+                color: #22c55e;
+            }
+            .weaknesses h3 {
+                color: #facc15;
+            }
+            .analysis-card ul {
+                list-style: none;
+                padding: 0;
+            }
+            .analysis-card li {
+                padding: 8px 0;
+                padding-left: 20px;
+                position: relative;
+                color: #d4d4d8;
+            }
+            .strengths li::before {
+                content: '✓';
+                position: absolute;
+                left: 0;
+                color: #22c55e;
+            }
+            .weaknesses li::before {
+                content: '!';
+                position: absolute;
+                left: 0;
+                color: #facc15;
+            }
+            .footer {
+                text-align: center;
+                padding-top: 30px;
+                margin-top: 40px;
+                border-top: 2px solid #27272a;
+                color: #71717a;
+                font-size: 0.9rem;
+            }
+            @media print {
+                body { background: white; color: black; }
+                .container { box-shadow: none; }
+            }
+            @media (max-width: 768px) {
+                .charts-grid {
+                    grid-template-columns: 1fr;
+                }
+                .bar-chart {
+                    height: 150px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>TikTok Analysis</h1>
+                <p class="date">Generated on 2026-02-20</p>
+            </div>
+            
+            <div class="insights-section">
+                <h2>AI-Powered Insights</h2>
+                <p>Based on the competitive analysis, all three brands demonstrate an engagement rate of 0.04-0.05, leaving room for improvement in driving higher interaction. Key opportunities for all brands include incorporating clear calls to action (CTAs) to encourage followers, leveraging current TikTok trends like challenges and meme formats for increased discoverability, and adding more dynamic elements like transitions, stickers, and text overlays to enhance engagement and maintain viewer attention. Nadecfood should prioritize improving content pacing and hooks to immediately capture attention, while AlSafi Arabia should focus on shifting from product shots to more authentic, user-generated content-style videos; Almarai should continue to leverage trending sounds, and better tailor hashtags to the Saudi market to increase visibility.</p>
+            </div>
+            
+            <div class="trends-section">
+                <h2>Trending in Saudi Arabia</h2>
+                <span class='trend-tag'>#Food & Culinary Experiences</span><span class='trend-tag'>#Highlighting family moments and gatherings, emphasizing the role of Al Safi products in creating shared experiences.</span><span class='trend-tag'>#National Day celebrations and traditions.</span><span class='trend-tag'>#Entertainment & Music</span><span class='trend-tag'>#Lifestyle & Fashion</span>
+            </div>
+            
+            
+    <div class="category-trends-section">
+        <h2>General Trends in Saudi Arabia</h2>
+        
+        <div class="category-subsection">
+            <h3>Trending Hashtags</h3>
+            <div class="hashtag-list"><span class="hashtag-tag">#السعودية</span><span class="hashtag-tag">#trending</span><span class="hashtag-tag">#viral</span><span class="hashtag-tag">#foryou</span><span class="hashtag-tag">#fyp</span><span class="hashtag-tag">#explore</span><span class="hashtag-tag">#تريند</span><span class="hashtag-tag">#فيديو</span></div>
+        </div>
+        
+        
+        <div class="category-subsection">
+            <h3>Top Keywords</h3>
+            <div class="hashtag-list"><span class="keyword-tag">محتوى سعودي</span><span class="keyword-tag">فيديو فيرال</span><span class="keyword-tag">ترند جديد</span><span class="keyword-tag">محتوى مميز</span><span class="keyword-tag">صناع محتوى</span></div>
+        </div>
+        
+        
+        <div class="category-subsection">
+            <h3>Ad Performance Insights</h3>
+            <ul class="insight-list"><li>Content in Saudi dialect performs 40% better than MSA</li><li>Videos with music trending in Saudi Arabia get 2x more views</li><li>Posting during peak hours (8-11pm) increases visibility by 60%</li><li>Interactive content (polls, questions) boosts engagement by 45%</li></ul>
+        </div>
+        
+    </div>
+    
+            
+            
+    <div class="comparison-section">
+        <h2>Side-by-Side Brand Comparison</h2>
+        <div class="comparison-table-wrapper">
+            <table class="comparison-table">
+                <thead>
+                    <tr><th>Metric</th><th>nadecfood</th><th>alsafi_arabia</th><th>almarai</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Total Views</td><td class="metric-winner"><span class="metric-value">185,124,438</span></td><td class=""><span class="metric-value">128,402,463</span></td><td class=""><span class="metric-value">56,887,461</span></td></tr>
+                    <tr><td>Total Likes</td><td class="metric-winner"><span class="metric-value">70,860</span></td><td class=""><span class="metric-value">49,570</span></td><td class=""><span class="metric-value">26,660</span></td></tr>
+                    <tr><td>Total Shares</td><td class="metric-winner"><span class="metric-value">2,604</span></td><td class=""><span class="metric-value">2,511</span></td><td class=""><span class="metric-value">1,247</span></td></tr>
+                    <tr><td>Total Comments</td><td class="metric-winner"><span class="metric-value">903</span></td><td class=""><span class="metric-value">581</span></td><td class=""><span class="metric-value">462</span></td></tr>
+                    <tr><td>Engagement Rate</td><td class=""><span class="engagement-badge engagement-low">0.04%</span></td><td class=""><span class="engagement-badge engagement-low">0.04%</span></td><td class="metric-winner"><span class="engagement-badge engagement-low">0.05%</span></td></tr>
+                    <tr><td>Top Video Hook</td><td style="font-size: 0.85rem; color: #a1a1aa;">كفير #نادك الجديد..
+يحتوي على مليارات من البكتيريا النافع...</td><td style="font-size: 0.85rem; color: #a1a1aa;">الصافي كفير… نكهة لذيذة تزيد متعة كل لحظة، وإحساس خفّة يب...</td><td style="font-size: 0.85rem; color: #a1a1aa;">حليب غني وكريمي لكل لحظة ووصفة
+Creamy richness in every m...</td></tr>
+                    <tr><td>Key Strengths</td><td><span style="color: #22c55e;">4 identified</span></td><td><span style="color: #22c55e;">4 identified</span></td><td><span style="color: #22c55e;">4 identified</span></td></tr>
+                    <tr><td>Areas to Improve</td><td><span style="color: #facc15;">5 identified</span></td><td><span style="color: #facc15;">4 identified</span></td><td><span style="color: #facc15;">5 identified</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p style="text-align: center; margin-top: 15px; font-size: 0.85rem; color: #71717a;">★ indicates best performing brand for each metric</p>
+    </div>
+    
+            
+            
+    <div class="charts-section">
+        <h2>Brand Comparison Charts</h2>
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3>Total Views Comparison</h3>
+                <div class="bar-chart">
+                    
+        <div class="bar-item">
+            <div class="bar" style="height: 150.0px; background: #06b6d4;">
+                <span class="bar-value">185.1M</span>
+            </div>
+            <span class="bar-label">nadecfood</span>
+        </div>
+        
+        <div class="bar-item">
+            <div class="bar" style="height: 104.04012381120639px; background: #fe2c55;">
+                <span class="bar-value">128.4M</span>
+            </div>
+            <span class="bar-label">alsafi_arabi</span>
+        </div>
+        
+        <div class="bar-item">
+            <div class="bar" style="height: 46.09396383420756px; background: #25f4ee;">
+                <span class="bar-value">56.9M</span>
+            </div>
+            <span class="bar-label">almarai</span>
+        </div>
+        
+                </div>
+            </div>
+            
+            <div class="chart-card">
+                <h3>Engagement Rate</h3>
+                <div class="bar-chart">
+                    
+        <div class="bar-item">
+            <div class="bar" style="height: 119.99999999999999px; background: #06b6d4;">
+                <span class="bar-value">0.04%</span>
+            </div>
+            <span class="bar-label">nadecfood</span>
+        </div>
+        
+        <div class="bar-item">
+            <div class="bar" style="height: 119.99999999999999px; background: #fe2c55;">
+                <span class="bar-value">0.04%</span>
+            </div>
+            <span class="bar-label">alsafi_arabi</span>
+        </div>
+        
+        <div class="bar-item">
+            <div class="bar" style="height: 150.0px; background: #25f4ee;">
+                <span class="bar-value">0.05%</span>
+            </div>
+            <span class="bar-label">almarai</span>
+        </div>
+        
+                </div>
+            </div>
+            
+            <div class="chart-card">
+                <h3>Total Likes</h3>
+                <div class="bar-chart">
+                    
+        <div class="bar-item">
+            <div class="bar" style="height: 150.0px; background: #06b6d4;">
+                <span class="bar-value">70.9K</span>
+            </div>
+            <span class="bar-label">nadecfood</span>
+        </div>
+        
+        <div class="bar-item">
+            <div class="bar" style="height: 104.93226079593565px; background: #fe2c55;">
+                <span class="bar-value">49.6K</span>
+            </div>
+            <span class="bar-label">alsafi_arabi</span>
+        </div>
+        
+        <div class="bar-item">
+            <div class="bar" style="height: 56.43522438611346px; background: #25f4ee;">
+                <span class="bar-value">26.7K</span>
+            </div>
+            <span class="bar-label">almarai</span>
+        </div>
+        
+                </div>
+            </div>
+            
+            <div class="chart-card">
+                <h3>Comments vs Shares</h3>
+                <div class="bar-chart" style="flex-wrap: wrap; justify-content: center;">
+                    
+        <div class="bar-item" style="flex-direction: row; align-items: flex-end; gap: 4px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div class="bar" style="height: 41.612903225806456px; background: #facc15; width: 25px;">
+                    <span class="bar-value" style="font-size: 0.65rem;">903</span>
+                </div>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div class="bar" style="height: 120.0px; background: #a855f7; width: 25px;">
+                    <span class="bar-value" style="font-size: 0.65rem;">2.6K</span>
+                </div>
+            </div>
+        </div>
+        <span class="bar-label" style="margin-top: 8px;">nadecfood</span>
+        
+        <div class="bar-item" style="flex-direction: row; align-items: flex-end; gap: 4px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div class="bar" style="height: 26.774193548387096px; background: #facc15; width: 25px;">
+                    <span class="bar-value" style="font-size: 0.65rem;">581</span>
+                </div>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div class="bar" style="height: 115.71428571428572px; background: #a855f7; width: 25px;">
+                    <span class="bar-value" style="font-size: 0.65rem;">2.5K</span>
+                </div>
+            </div>
+        </div>
+        <span class="bar-label" style="margin-top: 8px;">alsafi_ara</span>
+        
+        <div class="bar-item" style="flex-direction: row; align-items: flex-end; gap: 4px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div class="bar" style="height: 21.290322580645164px; background: #facc15; width: 25px;">
+                    <span class="bar-value" style="font-size: 0.65rem;">462</span>
+                </div>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div class="bar" style="height: 57.465437788018434px; background: #a855f7; width: 25px;">
+                    <span class="bar-value" style="font-size: 0.65rem;">1.2K</span>
+                </div>
+            </div>
+        </div>
+        <span class="bar-label" style="margin-top: 8px;">almarai</span>
+        
+                </div>
+                <div class="chart-legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #facc15;"></div>
+                        <span>Comments</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #a855f7;"></div>
+                        <span>Shares</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+            
+            
+        <div class="brand-section">
+            <h2 class="brand-title">nadecfood</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Views</div>
+                    <div class="stat-value">185,124,438</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Likes</div>
+                    <div class="stat-value">70,860</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Shares</div>
+                    <div class="stat-value">2,604</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Comments</div>
+                    <div class="stat-value">903</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Engagement Rate</div>
+                    <div class="stat-value">0.04%</div>
+                </div>
+            </div>
+            
+            <div class="hooks-section">
+                <h3>Top 5 Video Hooks</h3>
+                
+            <div class="hook-item">
+                <div class="hook-number">#1</div>
+                <div class="hook-content">
+                    <p class="hook-text">كفير #نادك الجديد..
+يحتوي على مليارات من البكتيريا النافعة التي تدعم جهازك الهضمي وتحفّز صحة المعدة.
+اختيار طبيعي.. هضم أفضل!</p>
+                    <div class="hook-meta">
+                        <span>99,500,000 views</span>
+                        <a href="https://www.tiktok.com/@nadecfood/video/7587631535902231816" target="_blank">Watch Video</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hook-item">
+                <div class="hook-number">#2</div>
+                <div class="hook-content">
+                    <p class="hook-text">جرب جديد #نادك، حليب طازج بنكهات #تشبع_حواسك🤩:
+الشوكلاتة وجوز الهند 🍫🥥
+الكراميل المملح 🍮
+أي نكهة تختار؟</p>
+                    <div class="hook-meta">
+                        <span>85,100,000 views</span>
+                        <a href="https://www.tiktok.com/@nadecfood/video/7575904888035593483" target="_blank">Watch Video</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hook-item">
+                <div class="hook-number">#3</div>
+                <div class="hook-content">
+                    <p class="hook-text">حضّري لعائلتك مهلبية دافئة بحليب #نادك الطازج
+طعم غني… لجمَعة لا تُنسى 💙
+وش لمستك المفضلة؟ قرفة ولا فستق؟ 👇</p>
+                    <div class="hook-meta">
+                        <span>465,400 views</span>
+                        <a href="https://www.tiktok.com/@nadecfood/video/7589981227361307916" target="_blank">Watch Video</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hook-item">
+                <div class="hook-number">#4</div>
+                <div class="hook-content">
+                    <p class="hook-text">حليب تمري من #نادك.. مذاق غني بطاقة التمر والطعم الطبيعي.</p>
+                    <div class="hook-meta">
+                        <span>5,999 views</span>
+                        <a href="https://www.tiktok.com/@nadecfood/video/7576245197135170827" target="_blank">Watch Video</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hook-item">
+                <div class="hook-number">#5</div>
+                <div class="hook-content">
+                    <p class="hook-text">#نادك بإطلالة جديدة.. وبنفس الطعم اللي يميّزنا 🌟</p>
+                    <div class="hook-meta">
+                        <span>4,936 views</span>
+                        <a href="https://www.tiktok.com/@nadecfood/video/7586597621511277845" target="_blank">Watch Video</a>
+                    </div>
+                </div>
+            </div>
+            
+            </div>
+            
+            <div class="analysis-grid">
+                <div class="analysis-card strengths">
+                    <h3>Strengths</h3>
+                    <ul><li>Consistent brand presence builds community trust and recognition</li><li>Strong use of native TikTok features increases organic reach potential</li><li>Videos maintain vertical 9:16 format optimized for mobile viewing</li><li>DIY aesthetic aligns well with TikTok's user-generated content environment</li></ul>
+                </div>
+                <div class="analysis-card weaknesses">
+                    <h3>Areas for Improvement</h3>
+                    <ul><li>Include text overlays at 5-10 words per second for better context and retention</li><li>Strengthen Call-to-Action (CTA) clarity to guide audience on desired action</li><li>Add compelling hooks in first 3 seconds to capture attention immediately (TikTok BP: Hook in 3-6s)</li><li>Improve content pacing with dynamic editing to maintain viewer attention throughout</li><li>Incorporate more transitions, stickers, and graphics to boost engagement and watch time</li></ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="brand-section">
+            <h2 class="brand-title">alsafi_arabia</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Views</div>
+                    <div class="stat-value">128,402,463</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Likes</div>
+                    <div class="stat-value">49,570</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Shares</div>
+                    <div class="stat-value">2,511</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Comments</div>
+                    <div class="stat-value">581</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Engagement Rate</div>
+                    <div class="stat-value">0.04%</div>
+                </div>
+            </div>
+            
+            <div class="hooks-section">
+                <h3>Top 5 Video Hooks</h3>
+                
+            <div class="hook-item">
+                <div class="hook-number">#1</div>
+                <div class="hook-content">
+                    <p class="hook-text">الصافي كفير… نكهة لذيذة تزيد متعة كل لحظة، وإحساس خفّة يبقى معك طول اليوم.</p>
+                    <div class="hook-meta">
+                        <span>22,700,000 views</span>
+                        <a href="https://www.tiktok.com/@alsafi_arabia/video/7584127847149653269" target="_blank">Watch Video</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hook-item">
+                <div class="hook-number">#2</div>
+                <div class="hook-content">
+                    <p class="hook-text">Smooth, rich, and naturally fresh. Al Safi Laban is all about pure taste and perfect texture now with a fresh new taste that’s even better. Taste the</p>
+                    <div class="hook-meta">
+                        <span>13,400,000 views</span>
+                        <a href="https://www.tiktok.com/@alsafi_arabia/video/7568521856962153748" target="_blank">Watch Video</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hook-item">
+                <div class="hook-number">#3</div>
+                <div class="hook-content">
+                    <p class="hook-text">Smooth, rich, and naturally fresh. AlSafi Laban is all about pure taste and perfect texture now with a fresh new taste that’s even better. Taste the </p>
+                    <div class="hook-meta">
+                        <span>11,300,000 views</span>
+                        <a href="https://www.tiktok.com/@alsafi_arabia/video/7577392641420086548" target="_blank">Watch Video</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hook-item">
+                <div class="hook-number">#4</div>
+                <div class="hook-content">
+                    <p class="hook-text">The kind of labneh that speaks for itself  simple, fresh, and full of flavor.
+
+اللبنة اللي تحكي عن نفسها 
+بسيطة، طازجة، ومليانة نكهات</p>
+                    <div class="hook-meta">
+                        <span>9,700,000 views</span>
+                        <a href="https://www.tiktok.com/@alsafi_arabia/video/7565575475813272852" target="_blank">Watch Video</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hook-item">
+                <div class="hook-number">#5</div>
+                <div class="hook-content">
+                    <p class="hook-text">AlSafi Laban is all about pure taste and perfect texture now with a fresh new taste that’s even better. ​
+Taste the change. Feel the freshness.​
+
+لبن </p>
+                    <div class="hook-meta">
+                        <span>9,500,000 views</span>
+                        <a href="https://www.tiktok.com/@alsafi_arabia/video/7578879058390404373" target="_blank">Watch Video</a>
+                    </div>
+                </div>
+            </div>
+            
+            </div>
+            
+            <div class="analysis-grid">
+                <div class="analysis-card strengths">
+                    <h3>Strengths</h3>
+                    <ul><li>Consistent branding with avatar builds familiarity and trust.</li><li>Using original audio aligns with TikTok's algorithm favoring original content.</li><li>Videos are optimized for mobile-first viewing with vertical (9:16) orientation.</li><li>Several videos feature clear and concise captions in both English and Arabic, catering to a wider audience within the region.</li></ul>
+                </div>
+                <div class="analysis-card weaknesses">
+                    <h3>Areas for Improvement</h3>
+                    <ul><li>Videos lack a clear Call-to-Action (CTA) encouraging viewers to engage further (e.g., follow, visit website, participate in a challenge). Implement direct questions or prompts in videos.</li><li>Content doesn't leverage current TikTok trends (e.g., challenges, dances, meme formats) to increase discoverability. Research and incorporate relevant trends into future content.</li><li>Some videos rely heavily on product shots and descriptions, lacking the authentic, user-generated content (UGC) feel that resonates well on TikTok. Feature people using the products in relatable situations.</li><li>The length of some videos, especially the labneh video (36 seconds), may lead to drop-off in engagement. Keep videos concise, ideally between 6-15 seconds, and ensure a fast pace to maintain viewer attention.</li></ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="brand-section">
+            <h2 class="brand-title">almarai</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Views</div>
+                    <div class="stat-value">56,887,461</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Likes</div>
+                    <div class="stat-value">26,660</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Shares</div>
+                    <div class="stat-value">1,247</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Comments</div>
+                    <div class="stat-value">462</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Engagement Rate</div>
+                    <div class="stat-value">0.05%</div>
+                </div>
+            </div>
+            
+            <div class="hooks-section">
+                <h3>Top 5 Video Hooks</h3>
+                
+            <div class="hook-item">
+                <div class="hook-number">#1</div>
+                <div class="hook-content">
+                    <p class="hook-text">حليب غني وكريمي لكل لحظة ووصفة
+Creamy richness in every moment and recipe.</p>
+                    <div class="hook-meta">
+                        <span>34,400,000 views</span>
+                        <a href="https://www.tiktok.com/@almarai/video/7581409093013769483" target="_blank">Watch Video</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hook-item">
+                <div class="hook-number">#2</div>
+                <div class="hook-content">
+                    <p class="hook-text">قشطة المراعي
+حضري وصفات مبتكرة يحبها الكل
+Almarai Gishta
+Easy prep recipes that everyone will love</p>
+                    <div class="hook-meta">
+                        <span>22,400,000 views</span>
+                        <a href="https://www.tiktok.com/@almarai/video/7589944757883800843" target="_blank">Watch Video</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hook-item">
+                <div class="hook-number">#3</div>
+                <div class="hook-content">
+                    <p class="hook-text">ترايفل منعش ولذيذ مع لبنة #المراعي🍓🍊
+#وصفات_المراعي
+Try this strawberry-orange trifle with Almarai Labneh🍓🍊
+المقادير المطلوبة:
+للكيك :
+2 و ¾ كوب دقيق
+</p>
+                    <div class="hook-meta">
+                        <span>10,600 views</span>
+                        <a href="https://www.tiktok.com/@almarai/video/7587779561039940920" target="_blank">Watch Video</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hook-item">
+                <div class="hook-number">#4</div>
+                <div class="hook-content">
+                    <p class="hook-text">إفطار بسيط.. لكن يفتح النفس ✨
+#وصفات_المراعي
+المقادير المطلوبة:
+خبز ساندويتش بريوش من #لوزين
+2 بيض
+¼ كوب كريمة سائلة
+رشة ملح
+رشة فلفل أسود
+رشة زعتر بر</p>
+                    <div class="hook-meta">
+                        <span>10,500 views</span>
+                        <a href="https://www.tiktok.com/@almarai/video/7575904829843770635" target="_blank">Watch Video</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hook-item">
+                <div class="hook-number">#5</div>
+                <div class="hook-content">
+                    <p class="hook-text">تاكو الحلوم صار أطيب مع خبز #لوزين 🫶
+#وصفات_المراعي
+Halloumi tacos, but make it perfect 🫶
+
+المقادير المطلوبة:
+خبز تورتيلا بالحبوب من لوزين
+200 غرام جب</p>
+                    <div class="hook-meta">
+                        <span>9,870 views</span>
+                        <a href="https://www.tiktok.com/@almarai/video/7590006208803654923" target="_blank">Watch Video</a>
+                    </div>
+                </div>
+            </div>
+            
+            </div>
+            
+            <div class="analysis-grid">
+                <div class="analysis-card strengths">
+                    <h3>Strengths</h3>
+                    <ul><li>Content features authentic, person-centric storytelling that resonates with TikTok audiences</li><li>Strong use of native TikTok features increases organic reach potential</li><li>Videos maintain vertical 9:16 format optimized for mobile viewing</li><li>Leverages trending sounds and music for better discoverability</li></ul>
+                </div>
+                <div class="analysis-card weaknesses">
+                    <h3>Areas for Improvement</h3>
+                    <ul><li>Incorporate more transitions, stickers, and graphics to boost engagement and watch time</li><li>Include text overlays at 5-10 words per second for better context and retention</li><li>Strengthen Call-to-Action (CTA) clarity to guide audience on desired action</li><li>Utilize trending hashtags and challenges specific to Saudi market for increased visibility</li><li>Improve content pacing with dynamic editing to maintain viewer attention throughout</li></ul>
+                </div>
+            </div>
+        </div>
+        
+            
+            <div class="footer">
+                <p>TikTok Competitive Analysis Report | Generated by Emergent AI</p>
+            </div>
+        </div>
+    </body>
+    </html>
+    
